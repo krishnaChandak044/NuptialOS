@@ -12,6 +12,7 @@ export const client =
   globalForDb.libsqlClient ??
   createClient({
     url: databaseUrl,
+    authToken: process.env.DATABASE_AUTH_TOKEN,
   });
 
 if (process.env.NODE_ENV !== "production") {
