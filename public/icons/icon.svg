@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NuptialOS">
+  <rect width="512" height="512" rx="112" fill="#881337"/>
+  <circle cx="212" cy="256" r="88" fill="none" stroke="#fef3c7" stroke-width="28"/>
+  <circle cx="300" cy="256" r="88" fill="none" stroke="#fde68a" stroke-width="28"/>
+</svg>

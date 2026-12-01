@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-page: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-muted: #f3efe9;
+  --border-subtle: #e5ddd3;
+  --border-strong: #c9beb0;
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --accent: #881337;
+  --accent-hover: #9f1239;
+  --focus-ring: #0b57d0;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link & screen-reader utility per Accessibility guide */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: #1c1917;
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+/* Accessible focus outlines */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: min(90dvh, 46rem);
+  width: min(94vw, 36rem);
+  border-radius: 1rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0;
+  box-shadow: 0 24px 60px -12px rgb(28 25 23 / 0.25);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(28 25 23 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Form usability: prevent iOS zoom (>=1rem), touch target sizing, :user-invalid */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  button,
+  a.touch-target {
+    min-height: 48px;
+  }
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c !important;
+  background-color: #fef2f2 !important;
+}
+
+:is(input, select, textarea):user-valid {
+  border-color: #15803d;
+}
+
+/* Responsive semantic data table with container query stacked mobile cards */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--bg-surface);
+}
+
+.nuptial-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.nuptial-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nuptial-table tbody th,
+.nuptial-table tbody td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.nuptial-table tbody th {
+  font-weight: 600;
+  background: var(--bg-surface);
+}
+
+@container (width < 640px) {
+  .nuptial-table,
+  .nuptial-table thead,
+  .nuptial-table tbody,
+  .nuptial-table tr,
+  .nuptial-table th,
+  .nuptial-table td {
+    display: block;
+  }
+
+  .nuptial-table thead {
+    display: none;
+  }
+
+  .nuptial-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--bg-surface);
+  }
+
+  .nuptial-table tbody th {
+    background: var(--bg-muted);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nuptial-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--bg-muted);
+  }
+
+  .nuptial-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}
+
+/* Single-row scrollable tablist with non-color underline indicator (Modern Web Guidance) */
+.tablist-scroll {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tablist-scroll [role="tab"] {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 0.5rem 0.5rem 0 0;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.tablist-scroll [role="tab"]:hover {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+.tablist-scroll [role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+
+.tablist-scroll [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
